@@ -1,8 +1,8 @@
-# Runs the Makefile's test and build targets.
+# Vets, builds and tests every package.
 name: check
 on:
   push:
-    branches: [master]
+    branches: [feat/base]
   pull_request:
     paths: [.github/workflows/check.yml]
   workflow_dispatch:
@@ -20,7 +20,5 @@ jobs:
         with:
           go-version-file: go.mod
       - run: go vet ./...
+      - run: go build ./...
       - run: make test
-      - name: Build the program
-        if: ${{ !cancelled() }}
-        run: make build
